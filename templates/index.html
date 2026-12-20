@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student-built airline reservation demo with machine-learning fare estimates.">
+  <title>Aerova | Flight reservations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Aerova home">
+      <span class="brand-mark">A</span>
+      <span>AEROVA</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#search">Find flights</a>
+      <button class="link-button" id="open-manage" type="button">Manage booking</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT JOURNEY, MADE SIMPLE</p>
+        <h1>Go further.<br><span>Travel smarter.</span></h1>
+        <p class="hero-description">Compare your options and let our fare model help you choose a flight that fits.</p>
+        <div class="hero-points">
+          <span>Flexible search</span>
+          <span>Smart fare estimates</span>
+          <span>Instant demo booking</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="sun"></div>
+        <div class="plane">A</div>
+        <div class="route-line"></div>
+        <div class="route-dot dot-one"></div>
+        <div class="route-dot dot-two"></div>
+      </div>
+    </section>
+
+    <section class="search-panel" id="search" aria-labelledby="search-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAN YOUR TRIP</p>
+          <h2 id="search-title">Where would you like to go?</h2>
+        </div>
+        <span class="demo-label">DEMO RESERVATIONS</span>
+      </div>
+      <form id="search-form">
+        <label class="field">
+          <span>From</span>
+          <select id="origin" name="origin" required aria-label="Origin airport">
+            <option value="">Loading airports...</option>
+          </select>
+        </label>
+        <button class="swap-button" id="swap-airports" type="button" aria-label="Swap origin and destination">⇄</button>
+        <label class="field">
+          <span>To</span>
+          <select id="destination" name="destination" required aria-label="Destination airport">
+            <option value="">Loading airports...</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Departure</span>
+          <input id="travel-date" name="date" type="date" required>
+        </label>
+        <label class="field passenger-field">
+          <span>Passengers</span>
+          <select id="passengers" name="passengers">
+            <option value="1">1 traveller</option>
+            <option value="2">2 travellers</option>
+            <option value="3">3 travellers</option>
+            <option value="4">4 travellers</option>
+            <option value="5">5 travellers</option>
+            <option value="6">6 travellers</option>
+            <option value="7">7 travellers</option>
+            <option value="8">8 travellers</option>
+            <option value="9">9 travellers</option>
+          </select>
+        </label>
+        <button class="primary-button search-button" type="submit">Search flights <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="fine-print">Sample schedules and fares are for academic demonstration only.</p>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="results-section" id="results-section" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">FLIGHT OPTIONS</p>
+          <h2 id="results-title">Choose your flight</h2>
+        </div>
+        <p id="results-count" class="results-count"></p>
+      </div>
+      <div class="results-layout">
+        <div id="flight-list" class="flight-list"></div>
+        <aside class="insight-card">
+          <span class="insight-icon">ML</span>
+          <p class="eyebrow">SMART FARE INSIGHT</p>
+          <h3>A better-informed choice</h3>
+          <p>Our machine-learning demo estimates fares from route distance, booking lead time, seat occupancy, departure time, and day of week.</p>
+          <div class="insight-note"><span></span> Estimates are not live airline prices.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="manage-panel" id="manage-panel" aria-labelledby="manage-title" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">YOUR TRIP</p>
+          <h2 id="manage-title">Manage a booking</h2>
+        </div>
+        <button class="icon-button" id="close-manage" type="button" aria-label="Close booking lookup">×</button>
+      </div>
+      <form id="manage-form" class="manage-form">
+        <label class="field">
+          <span>Booking reference</span>
+          <input id="manage-pnr" name="pnr" maxlength="6" placeholder="e.g. A1B2C3" required>
+        </label>
+        <label class="field">
+          <span>Booking email</span>
+          <input id="manage-email" name="email" type="email" placeholder="you@example.com" required>
+        </label>
+        <button class="primary-button" type="submit">Find booking</button>
+      </form>
+      <div id="booking-details" class="booking-details" aria-live="polite"></div>
+    </section>
+
+    <section class="how-it-works">
+      <p class="eyebrow">BUILT FOR LEARNING</p>
+      <h2>A complete reservation flow, in one place.</h2>
+      <div class="learning-grid">
+        <article><span>01</span><h3>Search</h3><p>Explore sample schedules and available seats for a route and date.</p></article>
+        <article><span>02</span><h3>Compare</h3><p>Review predicted fares, journey time, and estimated emissions.</p></article>
+        <article><span>03</span><h3>Reserve</h3><p>Create a booking reference, look up a trip, or cancel a reservation.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="/"><span class="brand-mark">A</span><span>AEROVA</span></a>
+    <p>Academic demonstration project · Not affiliated with an airline</p>
+  </footer>
+
+  <dialog id="booking-dialog" class="booking-dialog">
+    <form id="booking-form">
+      <button class="icon-button dialog-close" id="close-booking" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">PASSENGER DETAILS</p>
+      <h2>Confirm your reservation</h2>
+      <p id="selected-flight-summary" class="dialog-summary"></p>
+      <label class="field">
+        <span>Passenger full name</span>
+        <input id="passenger-name" name="passenger_name" autocomplete="name" maxlength="100" required>
+      </label>
+      <label class="field">
+        <span>Email address</span>
+        <input id="passenger-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <p class="fine-print">This demo does not collect payment or send email.</p>
+      <p id="booking-error" class="form-error" role="alert" hidden></p>
+      <button class="primary-button full-button" type="submit">Reserve flight</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmation-dialog" class="booking-dialog confirmation-dialog">
+    <button class="icon-button dialog-close" id="close-confirmation" type="button" aria-label="Close">×</button>
+    <span class="success-mark">✓</span>
+    <p class="eyebrow">RESERVATION SAVED</p>
+    <h2>You're all set.</h2>
+    <p id="confirmation-message"></p>
+    <div class="pnr-box"><span>BOOKING REFERENCE</span><strong id="confirmation-pnr"></strong></div>
+    <p class="fine-print">Keep this reference and the booking email to manage your demo reservation.</p>
+    <button class="primary-button full-button" id="done-confirmation" type="button">Done</button>
+  </dialog>
+</body>
+</html>
