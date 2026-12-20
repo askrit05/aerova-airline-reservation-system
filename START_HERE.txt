@@ -1,0 +1,104 @@
+AEROVA AIRLINE RESERVATION MINI-PROJECT
+========================================
+
+This folder is the student handoff: source code, setup notes, project report,
+and college presentation. It is an academic demo, not a real airline service.
+Flight schedules, fares, and passenger details are not real. Never enter real
+personal or payment information.
+
+WHAT TO INSTALL ON THE STUDENT'S WINDOWS PC
+-------------------------------------------
+1. Python 3.10 or newer (during setup, enable "Add Python to PATH").
+2. A web browser such as Edge or Chrome.
+3. VS Code is recommended for reading/editing the code, but is optional.
+4. Internet access is needed once to install Flask and scikit-learn.
+   No separate database installation is needed; SQLite comes with Python.
+5. Microsoft PowerPoint or LibreOffice Impress (free) to open/edit the slides.
+   If using the ready-made EXE, Python and package installation are not needed.
+
+RUN THE READY-MADE WINDOWS APP
+------------------------------
+1. Copy Aerova_Airline_Reservation_System.exe from the shared folder to a
+   local folder such as Documents.
+2. Double-click the EXE; it opens the browser at http://127.0.0.1:5000.
+3. Keep its console window open while testing. Press Ctrl+C there to stop it.
+4. The demo database is stored separately for each Windows user in
+   %LOCALAPPDATA%\AerovaDemo.
+
+The EXE is local-only: 127.0.0.1 works on the computer running the EXE. Sharing
+the EXE does not share the website or bookings across computers. Do not execute
+it directly from a network share; copy it to the local PC first.
+Windows may display a SmartScreen warning because this student demo EXE is not
+code-signed. Do not disable antivirus; only run it if you trust the sender and
+have scanned the file.
+
+RUN IT
+------
+1. Extract the shared ZIP to a normal folder, for example:
+   C:\Users\Student\Documents\airline-reservation-system
+   Do not run it from inside the ZIP preview.
+2. Open that extracted folder in VS Code, or open PowerShell and change to it:
+
+   cd "$HOME\Documents\airline-reservation-system"
+
+3. Create a private Python environment:
+
+   python -m venv .venv
+
+4. Install the project packages:
+
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+5. Start the website:
+
+   .\.venv\Scripts\python.exe app.py
+
+6. Open http://127.0.0.1:5000 in the browser.
+7. When finished, return to PowerShell and press Ctrl+C.
+
+If "python" is not recognized, reinstall Python and enable "Add Python to PATH",
+or try using "py" instead of "python" for the virtual-environment command.
+Keep the PowerShell window open while testing; closing it stops the website.
+
+TRY THE DEMO
+------------
+1. Search New York (JFK) to Los Angeles (LAX) for tomorrow.
+2. Compare the predicted fare, time, available seats, and recommendation.
+3. Select a flight and reserve with a made-up name and email.
+4. Save the six-character PNR from the confirmation.
+5. Use Manage booking with that PNR and the same email to view or cancel it.
+
+For the source-code version, the local SQLite database is generated
+automatically in the instance folder on first run. It is intentionally not
+included in the ZIP.
+
+TESTS
+-----
+In a second PowerShell window, from the extracted project directory, run:
+
+   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+WHAT TO READ / PRESENT
+----------------------
+- PROJECT_REPORT.md: project overview, architecture, database, ML method,
+  test plan, and future improvements.
+- Aerova_Project_Presentation.pptx: editable college presentation deck.
+- README.md: full feature, API, ML, limitations, and setup details.
+
+The presentation has been personalized with the supplied student, college,
+branch, year/semester, guide, and email. Double-check spelling and confirm that
+the department/year formatting matches college requirements. The student
+should run the app, understand and adapt the code, and follow college rules.
+
+SHARING
+-------
+For the easiest run, share the EXE from the parent `Shivendra_Projects` folder.
+Share the source ZIP too if your cousin needs to inspect or edit the code. The
+EXE and source ZIP are separate files. The source ZIP excludes the Python
+virtual environment, local database, and cache so it is smaller and can be
+installed cleanly on another PC. GitHub is optional;
+use a private repository unless the course requires public access. Do not
+publish real passenger information, passwords, or credentials.
+
+This demo has no login, payment gateway, email delivery, or live airline data
+and is not ready to deploy publicly as a production booking service.

@@ -1,0 +1,75 @@
+AEROVA PRESENTATION - SHORT TALK TRACK
+======================================
+
+Use the editable PowerPoint deck. It has been personalized with the supplied
+student and college details. Confirm spelling and college formatting before
+presenting. Suggested length: about 5 to 7 minutes, plus questions.
+
+SLIDE 1 - TITLE
+Introduce the Airline Reservation System and explain that the project includes
+a small machine-learning fare estimate. State clearly that the schedules/fares
+are sample data for an academic demonstration.
+
+SLIDE 2 - PROJECT OVERVIEW
+Explain the traveller problem: compare a few flight options and manage a
+reservation. The project aim is to connect a browser UI, Flask, SQLite, and an
+ML prediction in one understandable workflow.
+
+SLIDE 3 - USER JOURNEY
+Walk through search, compare, reserve, and manage. A booking gives a PNR; the
+PNR and same email are used to look it up or cancel it.
+
+SLIDE 4 - SYSTEM DESIGN
+Describe the browser sending HTTP/JSON requests to Flask. Flask validates
+inputs and reads/writes SQLite. The scikit-learn model estimates fares. The
+application runs locally on the student's PC.
+
+SLIDE 5 - FEATURES
+Point out route/date/passenger search, fare estimate, the transparent
+recommendation, and PNR lookup/cancellation. Emphasize that the app does not
+charge money, send email, or connect to live airline systems.
+
+SLIDE 6 - DATA MODEL
+Explain that Airport records are referenced by flights, while each booking
+references a flight. The database uses foreign keys and basic checks for
+passenger count and booking status.
+
+SLIDE 7 - MACHINE LEARNING
+Name the RandomForestRegressor and its five input features: distance, days
+before departure, seat occupancy, departure hour, and weekend indicator. The
+training examples are generated synthetically, so the estimate demonstrates
+the ML process but has no claim of real-world fare accuracy.
+
+SLIDE 8 - RECOMMENDATION
+Explain the weighted score: 55% fare, 30% duration, 15% emissions estimate.
+Inputs are normalized within that search, and the lowest score is labelled
+"Best overall." These are adjustable demonstration weights.
+
+SLIDE 9 - TESTING
+Describe the automated tests for search, bad inputs, booking, seat updates,
+cancellation, and overbooking. Tests use a temporary local database. The test
+command is included in the README and START_HERE guide.
+
+SLIDE 10 - DEMONSTRATION
+Run the app, search JFK to LAX for tomorrow, select a flight, use made-up
+passenger details, note the PNR, then look it up and cancel. Do not enter real
+personal or payment information. Press Ctrl+C in PowerShell to stop the app.
+
+SLIDE 11 - LIMITATIONS AND FUTURE WORK
+Be candid: no authentication, payment, real schedule data, email, or
+production deployment. Potential extensions include a licensed real dataset,
+held-out ML evaluation with MAE/RMSE, authentication, and a payment sandbox.
+
+SLIDE 12 - QUESTIONS
+Invite questions. Be prepared to explain why the model is only a demo, how
+SQLite stores bookings, how a PNR lookup works, and how the app prevents
+overbooking.
+
+BEFORE SUBMISSION
+-----------------
+- Replace all [bracketed] presentation details.
+- Run the project and tests on the student's own computer.
+- Confirm any required report format, citation rules, and project scope with
+  the college/guide.
+- The student should understand and adapt the work; follow the institution's
+  rules on assistance and attribution.
